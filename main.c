@@ -6,9 +6,9 @@
 int memory[1000] = {0};
 int pointer = 0;
 int mode = 0;
-char *inp = NULL;
+char line[4096];
 
-void run() {
+void run(char* inp) {
     for (int i = 0; inp[i] != '\x0'; i++) {
         char obj = inp[i];
         if (obj == 'U') {
@@ -37,11 +37,21 @@ void run() {
     }
 }
 
-int main() {
-    size_t bsize = 0;
-    ssize_t nread = getline(&inp, &bsize, stdin);
-    inp[nread - 1] = '\0';
-    run();
-    free(inp);
+void run_file(char* filename) {
+    FILE *file = fopen(filename, "r");
+    while (fgets(line, sizeof(line), file) != NULL) {
+        run(line);
+    }
+    fclose(file);
+}
+
+int main(int argc, char** argv) {
+    if (argc >= 2) {
+        for (int i = 1; i < argc; i++) {
+            run_file(argv[i]);
+        }
+    } else {
+        printf("Usage: <UCRE Binary file> [input files]");
+    }
     return 0;
 }
