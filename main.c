@@ -51,7 +51,7 @@ int main(int argc, char** argv) {
             run_file(argv[i]);
         }
     } else {
-        printf("Usage: <UCRE Binary file> [input files]");
+        printf("Usage: ./UCRE [input files]");
     }
     return 0;
 }
