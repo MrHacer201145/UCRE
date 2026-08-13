@@ -1,4 +1,3 @@
-#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,7 +12,7 @@ void run(char* inp) {
         char obj = inp[i];
         if (obj == 'U') {
             if (mode == 0) {
-                printf("%c", memory[pointer]);
+                putchar(memory[pointer]);
             } else {
                 memory[pointer] = getchar();
                 pointer++;
@@ -51,7 +50,7 @@ int main(int argc, char** argv) {
             run_file(argv[i]);
         }
     } else {
-        printf("Usage: ./UCRE [input files]");
+        printf("Usage: ./UCRE [input files]\n");
     }
     return 0;
 }
