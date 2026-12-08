@@ -2,13 +2,22 @@
 #include <stdlib.h>
 #include <string.h>
 
-int memory[1000] = {0};
+int *memory = NULL;
+int mem_size = 1000;
+
 int pointer = 0;
 int mode = 0;
 char line[4096];
 
 void run(char* inp) {
     for (int i = 0; inp[i] != '\x0'; i++) {
+        if (pointer + 1 == mem_size - 30) {
+            memory = realloc(memory, (mem_size + 20) * sizeof(int));
+            memset(memory + mem_size, 0, 20 * sizeof(int));
+            mem_size += 20;
+            printf("sss\n");
+        }
+
         char obj = inp[i];
         if (obj == 'U') {
             if (mode == 0) {
@@ -46,6 +55,7 @@ void run_file(char* filename) {
 
 int main(int argc, char** argv) {
     if (argc >= 2) {
+        memory = calloc(mem_size, sizeof(int));
         for (int i = 1; i < argc; i++) {
             run_file(argv[i]);
         }
