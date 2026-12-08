@@ -15,7 +15,6 @@ void run(char* inp) {
             memory = realloc(memory, (mem_size + 20) * sizeof(int));
             memset(memory + mem_size, 0, 20 * sizeof(int));
             mem_size += 20;
-            printf("sss\n");
         }
 
         char obj = inp[i];
